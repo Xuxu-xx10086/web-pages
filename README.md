@@ -17,11 +17,6 @@ web-pages/
 │   └── index.html
 ├── ai-bigdata-center/             # AI 大数据研究中心
 │   └── index.html
-├── night-city-water/              # 水脉七科 · 夜之城下城区第七管网管护科
-│   └── index.html
-├── mquant-journey/                # M-quant · 从噪声到信号（含 assets/ 图片）
-│   ├── index.html
-│   └── assets/journey-20261216/
 ├── mquant-showcase/               # M-quant · 量化因子策略平台
 │   └── index.html
 ├── .nojekyll                      # 告诉 GitHub Pages 不需要 Jekyll 处理
