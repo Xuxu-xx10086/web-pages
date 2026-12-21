@@ -19,6 +19,8 @@ web-pages/
 │   └── index.html
 ├── mquant-showcase/               # M-quant · 量化因子策略平台
 │   └── index.html
+├── marketing-english-islands/     # 营销英语群岛 · 3A 发行形式互动宣传页
+│   └── index.html
 ├── .nojekyll                      # 告诉 GitHub Pages 不需要 Jekyll 处理
 └── README.md
 ```
