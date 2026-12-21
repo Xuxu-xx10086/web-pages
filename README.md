@@ -13,6 +13,8 @@ web-pages/
 ├── index.html                     # 首页导航（卡片式入口）
 ├── mobile-bag/                    # 手机入袋 · 高校课堂微信小程序宣传页
 │   └── index.html
+├── econometrics-education/        # 计量经济学相关教育平台（知衡 · AI + 计量经济学教学平台）
+│   └── index.html
 ├── mquant-apple/                  # M-quant · Apple 风格改版
 │   └── index.html
 ├── ai-bigdata-center/             # AI 大数据研究中心
