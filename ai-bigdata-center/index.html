@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#040607">
 <title>AI大数据研究中心 · 夜之城底层的数据工坊</title>
-<meta name="description" content="AI大数据研究中心：藏在夜之城底层的小型研发部门。研究方向、技术底座、三维链路模型与加入方式。">
+<meta name="description" content="AI大数据研究中心：藏在夜之城底层的小型研发部门。研究方向、技术底座与三维链路模型。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23040607'/%3E%3Cpath d='M20 5 33.5 12.5v15L20 35 6.5 27.5v-15Z' fill='none' stroke='%236cf2d6' stroke-width='2'/%3E%3Cpath d='M13.5 26v-7M20 26V13.5M26.5 26v-5' stroke='%236cf2d6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <!-- standalone build: no external font/CDN request; system font stack in :root takes over (PingFang SC / Microsoft YaHei UI / Bahnschrift / Consolas) -->
 <style>
@@ -141,7 +141,7 @@ img,svg,canvas{display:block}
 .hero__note{margin-top:13px; font-family:var(--f-mono); font-size:9.5px; letter-spacing:.08em; color:var(--faint)}
 
 .bento-wrap{padding:clamp(34px,5vw,60px) 0 92px}
-.bento{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+.bento{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
 .tile{position:relative; display:flex; flex-direction:column; min-height:348px; padding:20px 22px 22px; border-radius:28px; text-align:left;
   border:1px solid rgba(255,255,255,.085); background:linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.018)); overflow:hidden;
   transition:transform .55s var(--ease), border-color .4s, background .4s}
@@ -1110,7 +1110,7 @@ body::before{content:''; position:fixed; inset:0; z-index:-1; pointer-events:non
 }
 
 /* ===== v35 · 理念页（产教融合 / 合作联系 / 中心成员）+ 五栏导航 ===== */
-.tabbar{grid-template-columns:repeat(5,1fr)}
+.tabbar{grid-template-columns:repeat(4,1fr)}
 
 .phil-no{display:inline-block; font-family:var(--f-mono); font-size:10.5px; letter-spacing:.2em; color:var(--teal); text-transform:uppercase}
 .phil-head h3{margin-top:10px; font-size:clamp(20px,2.1vw,28px); font-weight:800; letter-spacing:-.01em; color:var(--txt); line-height:1.3}
@@ -1338,6 +1338,52 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
   .tm--chief .tm__ava{width:52px; height:52px; font-size:21px}
   .tm__crest{width:46px; height:46px; margin-top:-23px; right:28px; opacity:.7}
 }
+
+/* ===== v39 · 成员区：M-quant 初代目 与「?」说明气泡 ===== */
+.tt__why{position:relative; flex:none; display:inline-flex; align-items:center}
+.tt__q{width:18px; height:18px; display:grid; place-items:center; padding:0; border-radius:50%; border:1px solid rgba(255,122,184,.6); background:rgba(255,122,184,.1); color:#ff7ab8; font-family:var(--f-mono); font-size:11px; font-weight:700; line-height:1; cursor:pointer; -webkit-appearance:none; appearance:none; transition:background .25s, color .25s, border-color .25s, box-shadow .25s}
+.tt__q:hover, .tt__q:focus-visible{outline:none; background:#ff7ab8; color:#1a0c14; border-color:#ff7ab8; box-shadow:0 0 16px -4px #ff7ab8}
+.tt__q[aria-expanded="true"]{background:#ff7ab8; color:#1a0c14; border-color:#ff7ab8; box-shadow:0 0 16px -4px #ff7ab8}
+.tt__tip{position:absolute; left:50%; top:calc(100% + 9px); z-index:8; padding:7px 12px; border-radius:10px; border:1px solid rgba(255,122,184,.45); background:rgba(14,10,16,.97); color:var(--txt); font-size:12px; letter-spacing:.02em; line-height:1.5; white-space:nowrap; box-shadow:0 14px 34px rgba(0,0,0,.55), 0 0 22px -10px #ff7ab8; opacity:0; transform:translateX(-50%) translateY(-4px); pointer-events:none; transition:opacity .2s, transform .2s}
+.tt__tip::before{content:""; position:absolute; left:50%; top:-5px; width:8px; height:8px; margin-left:-4px; transform:rotate(45deg); background:rgba(14,10,16,.97); border-left:1px solid rgba(255,122,184,.45); border-top:1px solid rgba(255,122,184,.45)}
+.tt__tip.is-on{opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto}
+@media (max-width: 620px){
+  .tt__tip{font-size:11.5px; padding:6px 10px}
+}
+@media (prefers-reduced-motion: reduce){
+  .tt__q, .tt__tip{transition:none}
+}
+
+/* ===== v41 · 成员卡：新增职责单独成行（+ 视频制作 / + 网页制作） ===== */
+.tm small .tm__x{display:block; margin-top:1px; color:var(--tm); font-weight:600; letter-spacing:.02em}
+
+/* ===== v43 · 产出：P-04 预设位（计量经济学相关教育平台）+ 外链按钮 ===== */
+.out-page[data-page="out-econ"]{--out-accent:#9d8cff}
+.show--econ{--show-accent:#9d8cff; --out-accent:#9d8cff}
+.show--econ .show__bg{background-image:radial-gradient(60% 90% at 18% 20%, rgba(157,140,255,.24), transparent 70%), radial-gradient(52% 74% at 86% 84%, rgba(108,242,214,.12), transparent 70%), linear-gradient(135deg, #0c1022 0%, #060912 55%, #130d22 100%)}
+.show--econ h3{font-size:clamp(23px,2.1vw,33px)}
+.show--econ .show__btn{border-style:dashed}
+.show__btn[target="_blank"]:hover i{transform:translate(3px,-3px)}
+
+/* ===== v44 · P-04 知衡（AI + 计量经济学）：卡片挂视频 + 小页面实装 ===== */
+.show--econ h3{font-size:clamp(20px,1.9vw,30px)}
+.show--econ .show__btn{border-style:solid}
+.otext{margin-top:12px; font-size:14.5px; line-height:1.85; color:var(--muted)}
+.otext + .otext{margin-top:8px}
+.ofeat{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:14px}
+.ofeat>div{padding:14px 14px 15px; border-radius:14px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.02); min-width:0}
+.ofeat b{display:block; font-family:var(--f-mono); font-size:10.5px; letter-spacing:.14em; color:var(--out-accent); font-weight:600}
+.ofeat strong{display:block; margin-top:6px; font-size:15px; color:var(--txt); letter-spacing:.01em}
+.ofeat span{display:block; margin-top:6px; font-size:12.5px; line-height:1.7; color:var(--muted)}
+.oshot{margin:14px 0 0; border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,.12); background:#05090b}
+.oshot img{display:block; width:100%; height:auto}
+.out-golink{display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:11px 20px; border-radius:999px; border:1px solid rgba(157,140,255,.55); background:rgba(157,140,255,.12); color:var(--txt); font-size:13.5px; font-weight:600; letter-spacing:.01em; text-decoration:none; transition:background .25s, box-shadow .25s, transform .25s, border-color .25s}
+.out-golink i{font-style:normal; color:#9d8cff; transition:transform .3s var(--ease)}
+.out-golink:hover{background:rgba(157,140,255,.24); border-color:#9d8cff; box-shadow:0 0 24px -8px #9d8cff; transform:translateY(-2px)}
+.out-golink:hover i{transform:translate(3px,-3px)}
+.out-golink:focus-visible{outline:2px solid #9d8cff; outline-offset:3px}
+@media (max-width:1100px){ .ofeat{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:620px){ .ofeat{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -1362,7 +1408,6 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
     <a href="#/philosophy" data-route="philosophy">理念</a>
     <a href="#/tracks" data-route="tracks">产出</a>
     <a href="#/platform" data-route="platform">底座</a>
-    <a href="#/join" data-route="join">加入</a>
   </nav>
   <div class="top-status"><span class="dot" aria-hidden="true"></span>NC-07 // NET ONLINE // 24H</div>
 </header>
@@ -1382,7 +1427,6 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
         <p class="hero__sub rv" style="--d:.11s">AI大数据研究中心，藏在夜之城底层的小型研发部门。霓虹照不到的地方，数据在发光——从接入到智能，整条链路我们自己做。</p>
         <div class="hero__actions rv" style="--d:.17s">
           <a class="btn btn--primary" href="#/tracks">看看我们的产出 <span aria-hidden="true">→</span></a>
-          <a class="link-btn" href="#/join">加入我们 <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <div class="heroX__coords" aria-hidden="true">NC-07 · 07F · 34.0522°N / 118.2437°W · ALT 214M</div>
@@ -1490,7 +1534,7 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
   <div class="home-tail">
     <div class="page-inner">
       <div class="hero__stats rv" style="--d:.05s">
-        <div class="hs"><b class="teal">03</b><small>OUR OUTPUTS</small></div>
+        <div class="hs"><b class="teal">04</b><small>OUR OUTPUTS</small></div>
         <div class="hs"><b>06</b><small>STACK LAYERS</small></div>
         <div class="hs"><b>24/7</b><small>DATA ONLINE</small></div>
         <div class="hs"><b class="teal">10+</b><small>CORE MEMBERS</small></div>
@@ -1546,7 +1590,7 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
             <span class="tile__tag" aria-hidden="true">NC-07 / 001</span>
             <span class="tile__kicker">01 / OUTPUTS</span>
             <h3>我们的产出</h3>
-            <p>三个已经做出来的作品：m-quant、英语岛、手机入袋小程序，各有自己的小页面。</p>
+            <p>四个作品：m-quant、英语岛、手机入袋小程序，还有 AI + 计量经济学教学平台「知衡」。</p>
             <span class="tile__go">看看我们做出了什么 <i aria-hidden="true">→</i></span>
           </a>
           <a class="tile" href="#/platform" aria-label="查看技术底座">
@@ -1579,34 +1623,6 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
             <p>六个环节，一条链路跑到底。点选任意一层，看它在整条链路里干什么。</p>
             <span class="tile__go">进入三维链路模型 <i aria-hidden="true">→</i></span>
           </a>
-          <a class="tile" href="#/join" aria-label="查看加入方式">
-            <div class="tile__visual" aria-hidden="true">
-              <svg viewBox="0 0 300 158" fill="none">
-                <g stroke="rgba(255,46,138,.2)">
-                  <path d="M150 64 163.3 73.7 158.2 89.3 141.8 89.3 136.7 73.7Z"/>
-                  <path d="M150 50 176.6 69.3 166.5 100.7 133.5 100.7 123.4 69.3Z"/>
-                  <path d="M150 36 189.9 65 174.7 112 125.3 112 110.1 65Z"/>
-                  <path d="M150 22 203.3 60.7 182.9 123.3 117.1 123.3 96.7 60.7Z" stroke="rgba(255,46,138,.34)"/>
-                </g>
-                <g stroke="rgba(255,46,138,.15)">
-                  <path d="M150 78V22M150 78l53.3-17.3M150 78l32.9 45.3M150 78l-32.9 45.3M150 78 96.7 60.7"/>
-                </g>
-                <path d="M150 30.4 187.3 65.9 179.6 118.8 131.9 102.9 110.1 65Z" fill="rgba(255,46,138,.16)" stroke="#ff7ab8" stroke-width="1.6" stroke-linejoin="round"/>
-                <circle cx="150" cy="30.4" r="2.8" fill="#ffd0e6"/>
-                <circle cx="187.3" cy="65.9" r="2.8" fill="#ffb454"/>
-                <circle cx="179.6" cy="118.8" r="2.8" fill="#ffd0e6"/>
-                <circle cx="131.9" cy="102.9" r="2.8" fill="#ffd0e6"/>
-                <circle cx="110.1" cy="65" r="2.8" fill="#ffd0e6"/>
-                <circle class="tile-pulse" cx="150" cy="78" r="16" stroke="rgba(95,245,224,.55)"/>
-                <circle cx="150" cy="78" r="4" fill="#5ff5e0"/>
-              </svg>
-            </div>
-            <span class="tile__tag" aria-hidden="true">NC-07 / 003</span>
-            <span class="tile__kicker">03 / JOIN</span>
-            <h3>加入我们</h3>
-            <p>四个方向长期开放，不唯学历，只看你做过什么。选一个，留下意向。</p>
-            <span class="tile__go">选个方向，留下意向 <i aria-hidden="true">→</i></span>
-          </a>
         </div>
       </div>
     </div>
@@ -1619,8 +1635,8 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
   <div class="page-inner">
         <header class="phead">
       <span class="kicker rv">02 · OUR OUTPUTS // BUILT IN-HOUSE</span>
-      <h2 class="rv" style="--d:.05s">我们的产出，<span class="grad">自己做的三件东西。</span></h2>
-      <p class="rv" style="--d:.1s">三个都是我们自己做的作品。先看视频，再进小页面看细节。</p>
+      <h2 class="rv" style="--d:.05s">我们的产出，<span class="grad">自己做的四件东西。</span></h2>
+      <p class="rv" style="--d:.1s">四个都是我们自己做的作品。先看视频，再点按钮直达各自的网站看细节。</p>
     </header>
 
     <div class="out-show">
@@ -1649,7 +1665,7 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
             </ul>
             <p class="show__desc">面向 A 股研究的小型量化工作台，本地预览、不接交易账户。13 个漂浮板块围着锦鲤池：选题、写代码、回测、复现证据，一条研究链路在一个页面里走完。</p>
             <div class="show__cta">
-              <a class="show__btn" href="#/out-mquant">进入 m-quant 小页面 <i aria-hidden="true">→</i></a>
+              <a class="show__btn" href="https://xuxu-xx10086.github.io/apple/" target="_blank" rel="noopener noreferrer">打开 m-quant 网站 <i aria-hidden="true">↗</i></a>
               <span class="show__meta">51″ 演示 · 720p</span>
             </div>
           </div>
@@ -1680,7 +1696,7 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
             </ul>
             <p class="show__desc">给市场营销专业大一做的英语闯关岛：配对记词、模拟接待，错词自动收进复习岛反复练；学习日历和能力雷达把进步画出来，结业还能拿证书。</p>
             <div class="show__cta">
-              <a class="show__btn" href="#/out-yingyu">进入 英语岛 小页面 <i aria-hidden="true">→</i></a>
+              <a class="show__btn" href="https://xuxu-xx10086.github.io/web-pages/marketing-english-islands/" target="_blank" rel="noopener noreferrer">打开 英语岛 网站 <i aria-hidden="true">↗</i></a>
               <span class="show__meta">45″ 演示 · 竖屏 9:16</span>
             </div>
           </div>
@@ -1711,8 +1727,39 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
             </ul>
             <p class="show__desc">给高校课堂做的微信小程序：AI 先预填、班委核对后再确认提交，提交后自动生成未交名单；老师可以按课次回查，管理员能看多班汇总并导出 CSV。</p>
             <div class="show__cta">
-              <a class="show__btn" href="#/out-phone">进入 手机入袋小程序 小页面 <i aria-hidden="true">→</i></a>
+              <a class="show__btn" href="https://xuxu-xx10086.github.io/web-pages/mobile-bag/" target="_blank" rel="noopener noreferrer">打开 手机入袋小程序 网站 <i aria-hidden="true">↗</i></a>
               <span class="show__meta">54″ 演示 · 720p</span>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="show show--econ" aria-label="知衡 作品展示">
+        <div class="show__bg" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RpLvbZoo1oE8Y0xMI6Cc8qO7nAg')" aria-hidden="true"></div>
+        <i class="show__veil" aria-hidden="true"></i>
+        <div class="show__inner">
+            <figure class="vslot" data-vslot data-autoplay="1" aria-label="知衡 演示小视频" style="--vslot-poster:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RpLvbZoo1oE8Y0xMI6Cc8qO7nAg')">
+              <span class="vslot__fmt">16 : 9 · MP4</span>
+              <video class="vslot__video" controls playsinline muted loop preload="none" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RpLvbZoo1oE8Y0xMI6Cc8qO7nAg" aria-label="知衡 演示小视频"><source src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KZNWbpOPLok8SqxNcsDc2mKGnzd" type="video/mp4"></video>
+              <div class="vslot__empty">
+                <span class="vslot__play" aria-hidden="true"></span>
+                <span class="vslot__time">小视频</span>
+                <em>视频加载中…</em>
+              </div>
+            </figure>
+          <div class="show__txt">
+            <div class="show__top"><span class="show__no">P-04</span><span class="show__en">ZHIHENG · 计量经济学教学平台</span></div>
+            <h3>知衡 + AI + 计量经济学 <small>教学转化版 · v0.3</small></h3>
+            <p class="show__lead">从 16 周原子课程，到可备课、可投屏、可自学的教学现场。</p>
+            <ul class="show__feats">
+              <li><b>课程结构</b><span>16 周 · 48 课时 · 48 个知识点，先修与回补可追溯</span></li>
+              <li><b>三种视图</b><span>教师看讲稿 · 全班看投屏 · 学生读图练习</span></li>
+              <li><b>互动实验室</b><span>样本量 · 噪声 · 斜率可调，OLS、标准误与 p 值实时重算</span></li>
+              <li><b>AI 审核</b><span>AI 草稿 → 教师审核 → 学生副本，递归移除答案与评分点</span></li>
+            </ul>
+            <p class="show__desc">给计量经济学课堂做的教学平台：全学期 16 周课程材料已定稿，备课、投屏与学生学习三种视图各写各的讲法，随堂穿插数据侦探、AI 找错等互动挑战。AI 负责草稿，教师负责决定；达标后生成合格证或优秀证，不做班级排名。</p>
+            <div class="show__cta">
+              <a class="show__btn" href="https://xuxu-xx10086.github.io/web-pages/econometrics-education/" target="_blank" rel="noopener noreferrer">打开 知衡 网站 <i aria-hidden="true">↗</i></a>
+              <span class="show__meta">57″ 演示 · 720p</span>
             </div>
           </div>
         </div>
@@ -1723,24 +1770,24 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
   </div>
 </section>
 
-<!-- ===================== 0201 · OUTPUT · m-quant ===================== -->
-<section class="page out-page" id="page-out-mquant" data-page="out-mquant" aria-label="m-quant" hidden>
+<!-- ===================== 0204 · OUTPUT · 知衡（AI + 计量经济学） ===================== -->
+<section class="page out-page" id="page-out-econ" data-page="out-econ" aria-label="知衡 · AI + 计量经济学" hidden>
   <div class="page-inner">
     <nav class="out-crumb" aria-label="面包屑导航">
       <a href="#/tracks">← 返回我们的产出</a>
-      <span>P-01 // M-QUANT</span>
+      <span>P-04 // ZHIHENG · ECONOMETRICS EDUCATION</span>
     </nav>
     <header class="out-hero">
       <div class="out-hero__txt">
-        <span class="kicker">P-01 · OUTPUT // M-QUANT</span>
-        <h2>m-quant</h2>
-        <span class="out-hero__en">M-QUANT · 量化工具（占位）</span>
-        <p>一句话介绍待填：它是做什么的、给谁用、解决什么问题。</p>
-        <div class="chips"><span class="chip">量化</span><span class="chip">研究工具</span><span class="chip">待补</span></div>
+        <span class="kicker">P-04 · OUTPUT // ZHIHENG</span>
+        <h2>知衡 · AI + 计量经济学</h2>
+        <span class="out-hero__en">ZHIHENG · 计量经济学教学平台 · 教学转化版 v0.3</span>
+        <p>从 16 周原子课程，到可备课、可投屏、可自学的教学现场。</p>
+        <div class="chips"><span class="chip">计量经济学</span><span class="chip">AI 教学平台</span><span class="chip">v0.3</span></div>
       </div>
       <div class="out-hero__badge" aria-hidden="true">
-        <span class="out-hero__badge-no">P-01</span>
-        <span class="out-hero__badge-tag">SKELETON · 骨架</span>
+        <span class="out-hero__badge-no">P-04</span>
+        <span class="out-hero__badge-tag">v0.2 → v0.3</span>
       </div>
     </header>
 
@@ -1748,56 +1795,49 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
       <section class="out-block">
         <span class="out-block__no">01 / WHAT</span>
         <h3>它是什么</h3>
-        <div class="skl skl--text">
-          <span class="skl__bar" style="width:96%"></span>
-          <span class="skl__bar" style="width:88%"></span>
-          <span class="skl__bar" style="width:60%"></span>
-          <em>文字待填 · 2–3 句话说明这个产出是什么、解决什么问题</em>
-        </div>
+        <p class="otext">知衡是面向计量经济学课程的教学平台。16 周课程被拆解为 48 个可衔接、可映射、可验证的原子知识点；围绕同一份知识底座，分别写给备课的教师、教室里的屏幕和独立学习的学生。</p>
+        <p class="otext">全学期课程材料已定稿（16 周 · 48 课时 · 144 份核心周文件）；W01 教学样课 3 课时、22 页已完成转化，正在等待教师审核。</p>
       </section>
 
-      <section class="out-block">
+      <section class="out-block out-block--wide">
         <span class="out-block__no">02 / FEATURES</span>
-        <h3>核心功能</h3>
-        <div class="skl-row">
-          <div class="skl skl--feat"><b>功能 01</b><span class="skl__bar" style="width:82%"></span><span class="skl__bar" style="width:54%"></span><em>标题 / 说明待填</em></div>
-          <div class="skl skl--feat"><b>功能 02</b><span class="skl__bar" style="width:70%"></span><span class="skl__bar" style="width:60%"></span><em>标题 / 说明待填</em></div>
-          <div class="skl skl--feat"><b>功能 03</b><span class="skl__bar" style="width:76%"></span><span class="skl__bar" style="width:46%"></span><em>标题 / 说明待填</em></div>
+        <h3>核心能力</h3>
+        <div class="ofeat">
+          <div><b>01 · 课程结构</b><strong>课程体系</strong><span>16 周 · 48 课时 · 48 个编号知识点，先修与回补可追溯；144 份核心周文件、124 道编号练习。</span></div>
+          <div><b>02 · 三种视图</b><strong>三种教学视图</strong><span>教师看讲稿、全班看投屏、学生读图练习——同一节课三种呈现，教师的追问与答案不会出现在投屏与学生页面里。</span></div>
+          <div><b>03 · 互动实验室</b><strong>参数模拟</strong><span>样本量、噪声、斜率与异常点可调，OLS、标准误与 p 值实时重算；随堂穿插数据侦探、AI 找错等互动挑战。</span></div>
+          <div><b>04 · AI 审核</b><strong>AI 与审核</strong><span>AI 只生成待审草稿，教师逐页核验、修订或驳回；发布时递归移除答案、评分点与审核字段，学生只看到安全副本。</span></div>
         </div>
       </section>
 
       <section class="out-block out-block--wide">
         <span class="out-block__no">03 / PREVIEW</span>
-        <h3>界面截图</h3>
-        <div class="skl skl--shot">
-          <span class="skl__play" aria-hidden="true"></span>
-          <em>界面截图占位 · 建议 16 : 9 · 截图待补</em>
-        </div>
+        <h3>界面预览</h3>
+        <figure class="oshot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NafCbQxR2oLAwBx7KG6c9Tcjnef" alt="知衡：同一节课，三个视角——教师看讲稿 / 全班看投屏 / 学生读图练习" loading="lazy" decoding="async"></figure>
       </section>
 
       <section class="out-block out-block--wide">
         <span class="out-block__no">04 / VIDEO</span>
         <h3>小视频</h3>
         <div class="vwrap">
-          <figure class="vslot" data-vslot data-autoplay="1" aria-label="m-quant 演示小视频" style="--vslot-poster:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MpmybpkUVo4TVHxDwOqcFZzDnpe')">
-            <span class="vslot__tag"><i aria-hidden="true"></i>VIDEO SLOT · 小视频位</span>
+          <figure class="vslot" data-vslot data-autoplay="1" aria-label="知衡 演示小视频" style="--vslot-poster:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RpLvbZoo1oE8Y0xMI6Cc8qO7nAg')">
             <span class="vslot__fmt">16 : 9 · MP4 / WebM</span>
-            <video class="vslot__video" controls playsinline muted loop preload="none" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MpmybpkUVo4TVHxDwOqcFZzDnpe" aria-label="m-quant 演示小视频"><source src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H2fibUm03ognMlxshVpcjPj6nV4" type="video/mp4"></video>
+            <video class="vslot__video" controls playsinline muted loop preload="none" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RpLvbZoo1oE8Y0xMI6Cc8qO7nAg" aria-label="知衡 演示小视频"><source src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KZNWbpOPLok8SqxNcsDc2mKGnzd" type="video/mp4"></video>
             <div class="vslot__empty">
               <span class="vslot__play" aria-hidden="true"></span>
-              <span class="vslot__time">小视频占位</span>
-              <em>视频待放入 · 给上面的 video 填上 src（或加一行 source src）即自动启用播放器，进视口静音循环、离开暂停</em>
+              <span class="vslot__time">小视频</span>
+              <em>视频加载中…</em>
             </div>
           </figure>
-          <div class="vside" aria-label="m-quant 视频分镜占位">
-            <div class="vside__head"><span>分镜 / 时间点</span><b>51 秒 · 1280×720</b></div>
+          <div class="vside" aria-label="知衡 视频分镜">
+            <div class="vside__head"><span>分镜 / 时间点</span><b>57 秒 · 1280×720</b></div>
             <ul class="vside__list">
-              <li><i>00:00</i><span class="skl__bar" style="width:62%"></span><em>开场 · 量化工作台</em></li>
-              <li><i>00:09</i><span class="skl__bar" style="width:62%"></span><em>行情工作台 · 多股对比</em></li>
-              <li><i>00:18</i><span class="skl__bar" style="width:100%"></span><em>研究与策略 · 模拟盘</em></li>
-              <li><i>00:36</i><span class="skl__bar" style="width:84%"></span><em>展开策略回测 · 收尾</em></li>
+              <li><i>00:00</i><span class="skl__bar" style="width:46%"></span><em>开场 · 线上学习越久，数字消费就越高吗？</em></li>
+              <li><i>00:08</i><span class="skl__bar" style="width:100%"></span><em>教师备课 · 一个问题串起三节课</em></li>
+              <li><i>00:32</i><span class="skl__bar" style="width:74%"></span><em>随堂互动 · AI 找错挑战</em></li>
+              <li><i>00:44</i><span class="skl__bar" style="width:86%"></span><em>三种视图 · 同一节课，三个视角</em></li>
             </ul>
-            <div class="vside__foot"><span>静音自动循环</span><span>点击控件可开声音</span><span>MP4 · 6.8 MB</span></div>
+            <div class="vside__foot"><span>静音自动循环</span><span>点击控件可开声音</span><span>MP4 · 8.9 MB</span></div>
           </div>
         </div>
       </section>
@@ -1806,220 +1846,18 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
         <span class="out-block__no">05 / STATUS</span>
         <h3>进展与链接</h3>
         <dl class="out-meta">
-          <div><dt>当前阶段</dt><dd>框架 · 小视频已上线，文案待补</dd></div>
-          <div><dt>链接</dt><dd>待补</dd></div>
-          <div><dt>截图</dt><dd>待补</dd></div>
-          <div><dt>小视频 · P-01</dt><dd>已上线 · 51 秒 · 720p · 6.8 MB</dd></div>
+          <div><dt>当前阶段</dt><dd>教学转化版 v0.3 · W01 待教师审核</dd></div>
+          <div><dt>课程材料</dt><dd>16 周已定稿 · 48 课时</dd></div>
+          <div><dt>平台前端</dt><dd>v0.2 → v0.3 已建成</dd></div>
+          <div><dt>小视频 · P-04</dt><dd>57 秒 · 720p · 8.9 MB</dd></div>
         </dl>
-        <span class="out-linkbtn" aria-disabled="true">访问作品 · 链接待补</span>
+        <a class="out-golink" href="https://xuxu-xx10086.github.io/web-pages/econometrics-education/" target="_blank" rel="noopener noreferrer">打开 知衡 网站 <i aria-hidden="true">↗</i></a>
       </section>
     </div>
 
     <nav class="out-pager" aria-label="切换产出">
       <a href="#/tracks">← 全部产出</a>
-      <a href="#/out-yingyu">下一个：英语岛 →</a>
-    </nav>
-    <div class="track-end"></div>
-  </div>
-</section>
-
-
-<!-- ===================== 0202 · OUTPUT · 英语岛 ===================== -->
-<section class="page out-page" id="page-out-yingyu" data-page="out-yingyu" aria-label="英语岛" hidden>
-  <div class="page-inner">
-    <nav class="out-crumb" aria-label="面包屑导航">
-      <a href="#/tracks">← 返回我们的产出</a>
-      <span>P-02 // ENGLISH ISLAND</span>
-    </nav>
-    <header class="out-hero">
-      <div class="out-hero__txt">
-        <span class="kicker">P-02 · OUTPUT // ENGLISH ISLAND</span>
-        <h2>英语岛</h2>
-        <span class="out-hero__en">ENGLISH ISLAND · 英语学习（占位）</span>
-        <p>一句话介绍待填：它是做什么的、给谁用、解决什么问题。</p>
-        <div class="chips"><span class="chip">英语学习</span><span class="chip">闯关小岛</span><span class="chip">待补</span></div>
-      </div>
-      <div class="out-hero__badge" aria-hidden="true">
-        <span class="out-hero__badge-no">P-02</span>
-        <span class="out-hero__badge-tag">SKELETON · 骨架</span>
-      </div>
-    </header>
-
-    <div class="out-body">
-      <section class="out-block">
-        <span class="out-block__no">01 / WHAT</span>
-        <h3>它是什么</h3>
-        <div class="skl skl--text">
-          <span class="skl__bar" style="width:96%"></span>
-          <span class="skl__bar" style="width:88%"></span>
-          <span class="skl__bar" style="width:60%"></span>
-          <em>文字待填 · 2–3 句话说明这个产出是什么、解决什么问题</em>
-        </div>
-      </section>
-
-      <section class="out-block">
-        <span class="out-block__no">02 / FEATURES</span>
-        <h3>核心功能</h3>
-        <div class="skl-row">
-          <div class="skl skl--feat"><b>功能 01</b><span class="skl__bar" style="width:82%"></span><span class="skl__bar" style="width:54%"></span><em>标题 / 说明待填</em></div>
-          <div class="skl skl--feat"><b>功能 02</b><span class="skl__bar" style="width:70%"></span><span class="skl__bar" style="width:60%"></span><em>标题 / 说明待填</em></div>
-          <div class="skl skl--feat"><b>功能 03</b><span class="skl__bar" style="width:76%"></span><span class="skl__bar" style="width:46%"></span><em>标题 / 说明待填</em></div>
-        </div>
-      </section>
-
-      <section class="out-block out-block--wide">
-        <span class="out-block__no">03 / PREVIEW</span>
-        <h3>界面截图</h3>
-        <div class="skl skl--shot">
-          <span class="skl__play" aria-hidden="true"></span>
-          <em>界面截图占位 · 建议 16 : 9 · 截图待补</em>
-        </div>
-      </section>
-
-      <section class="out-block out-block--wide">
-        <span class="out-block__no">04 / VIDEO</span>
-        <h3>小视频</h3>
-        <div class="vwrap">
-          <figure class="vslot" data-vslot data-autoplay="1" aria-label="英语岛 演示小视频" data-ratio="9-16" style="--vslot-poster:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GasHbbiO9oUvSIxH9WdcyVKOnKd')">
-            <span class="vslot__tag"><i aria-hidden="true"></i>VIDEO SLOT · 小视频位</span>
-            <span class="vslot__fmt">16 : 9 · MP4 / WebM</span>
-            <video class="vslot__video" controls playsinline muted loop preload="none" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GasHbbiO9oUvSIxH9WdcyVKOnKd" aria-label="英语岛 演示小视频"><source src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LznXbBoX7ohYnHx8pBHcMS4enyf" type="video/mp4"></video>
-            <div class="vslot__empty">
-              <span class="vslot__play" aria-hidden="true"></span>
-              <span class="vslot__time">小视频占位</span>
-              <em>视频待放入 · 给上面的 video 填上 src（或加一行 source src）即自动启用播放器，进视口静音循环、离开暂停</em>
-            </div>
-          </figure>
-          <div class="vside" aria-label="英语岛 视频分镜占位">
-            <div class="vside__head"><span>分镜 / 时间点</span><b>45 秒 · 竖屏 720×1280</b></div>
-            <ul class="vside__list">
-              <li><i>00:00</i><span class="skl__bar" style="width:64%"></span><em>开场 · 营销英语群岛</em></li>
-              <li><i>00:09</i><span class="skl__bar" style="width:64%"></span><em>先学词，再对话 · 开一家店</em></li>
-              <li><i>00:18</i><span class="skl__bar" style="width:92%"></span><em>亲自接待顾客 · 逐句复盘</em></li>
-              <li><i>00:33</i><span class="skl__bar" style="width:78%"></span><em>脱稿挑战 · 看见进步</em></li>
-            </ul>
-            <div class="vside__foot"><span>静音自动循环</span><span>竖屏 · 模糊衬底</span><span>MP4 · 4.4 MB</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="out-block out-block--wide">
-        <span class="out-block__no">05 / STATUS</span>
-        <h3>进展与链接</h3>
-        <dl class="out-meta">
-          <div><dt>当前阶段</dt><dd>框架 · 小视频已上线，文案待补</dd></div>
-          <div><dt>链接</dt><dd>待补</dd></div>
-          <div><dt>截图</dt><dd>待补</dd></div>
-          <div><dt>小视频 · P-02</dt><dd>已上线 · 45 秒 · 竖屏 · 4.4 MB</dd></div>
-        </dl>
-        <span class="out-linkbtn" aria-disabled="true">访问作品 · 链接待补</span>
-      </section>
-    </div>
-
-    <nav class="out-pager" aria-label="切换产出">
-      <a href="#/tracks">← 全部产出</a>
-      <a href="#/out-phone">下一个：手机入袋小程序 →</a>
-    </nav>
-    <div class="track-end"></div>
-  </div>
-</section>
-
-
-<!-- ===================== 0203 · OUTPUT · 手机入袋小程序 ===================== -->
-<section class="page out-page" id="page-out-phone" data-page="out-phone" aria-label="手机入袋小程序" hidden>
-  <div class="page-inner">
-    <nav class="out-crumb" aria-label="面包屑导航">
-      <a href="#/tracks">← 返回我们的产出</a>
-      <span>P-03 // PHONE POCKET MINI PROGRAM</span>
-    </nav>
-    <header class="out-hero">
-      <div class="out-hero__txt">
-        <span class="kicker">P-03 · OUTPUT // PHONE IN POCKET</span>
-        <h2>手机入袋小程序</h2>
-        <span class="out-hero__en">PHONE POCKET · 小程序（占位）</span>
-        <p>一句话介绍待填：它是做什么的、给谁用、解决什么问题。</p>
-        <div class="chips"><span class="chip">小程序</span><span class="chip">习惯打卡</span><span class="chip">待补</span></div>
-      </div>
-      <div class="out-hero__badge" aria-hidden="true">
-        <span class="out-hero__badge-no">P-03</span>
-        <span class="out-hero__badge-tag">SKELETON · 骨架</span>
-      </div>
-    </header>
-
-    <div class="out-body">
-      <section class="out-block">
-        <span class="out-block__no">01 / WHAT</span>
-        <h3>它是什么</h3>
-        <div class="skl skl--text">
-          <span class="skl__bar" style="width:96%"></span>
-          <span class="skl__bar" style="width:88%"></span>
-          <span class="skl__bar" style="width:60%"></span>
-          <em>文字待填 · 2–3 句话说明这个产出是什么、解决什么问题</em>
-        </div>
-      </section>
-
-      <section class="out-block">
-        <span class="out-block__no">02 / FEATURES</span>
-        <h3>核心功能</h3>
-        <div class="skl-row">
-          <div class="skl skl--feat"><b>功能 01</b><span class="skl__bar" style="width:82%"></span><span class="skl__bar" style="width:54%"></span><em>标题 / 说明待填</em></div>
-          <div class="skl skl--feat"><b>功能 02</b><span class="skl__bar" style="width:70%"></span><span class="skl__bar" style="width:60%"></span><em>标题 / 说明待填</em></div>
-          <div class="skl skl--feat"><b>功能 03</b><span class="skl__bar" style="width:76%"></span><span class="skl__bar" style="width:46%"></span><em>标题 / 说明待填</em></div>
-        </div>
-      </section>
-
-      <section class="out-block out-block--wide">
-        <span class="out-block__no">03 / PREVIEW</span>
-        <h3>界面截图</h3>
-        <div class="skl skl--shot">
-          <span class="skl__play" aria-hidden="true"></span>
-          <em>界面截图占位 · 建议 16 : 9 · 截图待补</em>
-        </div>
-      </section>
-
-      <section class="out-block out-block--wide">
-        <span class="out-block__no">04 / VIDEO</span>
-        <h3>小视频</h3>
-        <div class="vwrap">
-          <figure class="vslot" data-vslot data-autoplay="1" aria-label="手机入袋小程序 演示小视频" style="--vslot-poster:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JxDwbmmZTo8sXjx2OQccIBEgnfg')">
-            <span class="vslot__tag"><i aria-hidden="true"></i>VIDEO SLOT · 小视频位</span>
-            <span class="vslot__fmt">16 : 9 · MP4 / WebM</span>
-            <video class="vslot__video" controls playsinline muted loop preload="none" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JxDwbmmZTo8sXjx2OQccIBEgnfg" aria-label="手机入袋小程序 演示小视频"><source src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MdHSblfyMoD9I4xKvVPcTzwTnkh" type="video/mp4"></video>
-            <div class="vslot__empty">
-              <span class="vslot__play" aria-hidden="true"></span>
-              <span class="vslot__time">小视频占位</span>
-              <em>视频待放入 · 给上面的 video 填上 src（或加一行 source src）即自动启用播放器，进视口静音循环、离开暂停</em>
-            </div>
-          </figure>
-          <div class="vside" aria-label="手机入袋小程序 视频分镜占位">
-            <div class="vside__head"><span>分镜 / 时间点</span><b>54 秒 · 1280×720</b></div>
-            <ul class="vside__list">
-              <li><i>00:00</i><span class="skl__bar" style="width:46%"></span><em>开场 · 49 号袋里有手机？</em></li>
-              <li><i>00:06</i><span class="skl__bar" style="width:100%"></span><em>拍下手机袋 · AI 逐格预填</em></li>
-              <li><i>00:27</i><span class="skl__bar" style="width:74%"></span><em>班委对照照片核实</em></li>
-              <li><i>00:39</i><span class="skl__bar" style="width:86%"></span><em>按课次回查 · 多班汇总</em></li>
-            </ul>
-            <div class="vside__foot"><span>静音自动循环</span><span>点击控件可开声音</span><span>MP4 · 4.5 MB</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="out-block out-block--wide">
-        <span class="out-block__no">05 / STATUS</span>
-        <h3>进展与链接</h3>
-        <dl class="out-meta">
-          <div><dt>当前阶段</dt><dd>框架 · 小视频已上线，文案待补</dd></div>
-          <div><dt>链接</dt><dd>待补</dd></div>
-          <div><dt>截图</dt><dd>待补</dd></div>
-          <div><dt>小视频 · P-03</dt><dd>已上线 · 54 秒 · 720p · 4.5 MB</dd></div>
-        </dl>
-        <span class="out-linkbtn" aria-disabled="true">访问作品 · 链接待补</span>
-      </section>
-    </div>
-
-    <nav class="out-pager" aria-label="切换产出">
-      <a href="#/tracks">← 全部产出</a>
-      <a href="#/out-mquant">下一个：m-quant →</a>
+      <a href="https://xuxu-xx10086.github.io/apple/" target="_blank" rel="noopener noreferrer">m-quant 网站 ↗</a>
     </nav>
     <div class="track-end"></div>
   </div>
@@ -2077,92 +1915,6 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
       <div class="proof__note">代表性项目结果 · 演示数据，非真实业务披露</div>
     </div>
     <div class="plat-end"></div>
-  </div>
-</section>
-
-<!-- ===================== 04 · JOIN ===================== -->
-<section class="page" id="page-join" data-page="join" aria-label="加入我们" hidden>
-  <div class="page-inner">
-    <header class="phead">
-      <span class="kicker rv">04 · JOIN US // OPEN CALL</span>
-      <h2 class="rv" style="--d:.05s">缺人。<span class="grad">缺能把事做完的人。</span></h2>
-      <p class="rv" style="--d:.1s">不唯学历，不看出身，只看你做过什么。四个方向长期开放，选一个看看它要什么人。</p>
-      <span class="hiring rv" style="--d:.13s"><span class="dot" aria-hidden="true"></span>NOW HIRING · 夜之城数据工坊招人中</span>
-    </header>
-
-    <div class="role-strip rv" style="--d:.16s" role="tablist" aria-label="选择意向岗位">
-      <button class="role-chip" type="button" role="tab" aria-selected="true" data-role="0">算法研究</button>
-      <button class="role-chip" type="button" role="tab" aria-selected="false" data-role="1" tabindex="-1">数据工程</button>
-      <button class="role-chip" type="button" role="tab" aria-selected="false" data-role="2" tabindex="-1">全栈开发</button>
-      <button class="role-chip" type="button" role="tab" aria-selected="false" data-role="3" tabindex="-1">可视化前端</button>
-    </div>
-
-    <div class="join-grid rv" style="--d:.2s">
-      <section class="role-card" id="roleCard" aria-live="polite">
-        <i class="corners" aria-hidden="true"></i>
-        <div class="role-card__info" id="roleInfo">
-          <div class="rc-top"><span class="rc-tag" id="rcTag">J-01 · 全职 / 实习</span><span class="rc-en" id="rcEn">ALGORITHM RESEARCH</span></div>
-          <h3 id="rcName">算法研究工程师</h3>
-          <p id="rcDesc">跟踪前沿方法，在真实数据上完成建模、实验与上线，把论文里的数字变成产品里的指标。</p>
-          <ul class="rc-req" id="rcReq">
-            <li>熟悉 Python 与 PyTorch，有完整的建模项目经历</li>
-            <li>在 NLP、时序预测或图学习任一方向有积累</li>
-          </ul>
-        </div>
-        <div class="role-card__viz">
-          <svg id="radar" viewBox="0 0 320 300" role="img" aria-label="岗位能力偏好雷达图：工程实践、数学建模、数据敏感、系统思维、表达协作五个维度"></svg>
-          <p class="radar-cap">能力偏好 / PROFILE</p>
-        </div>
-      </section>
-
-      <section class="form-card" id="apply">
-        <i class="corners corners--amber" aria-hidden="true"></i>
-        <div class="fc-head"><h3>留下意向</h3><span>AIBD // JOIN</span></div>
-        <form id="joinForm" novalidate>
-          <div class="form-row">
-            <div class="field" id="f-name">
-              <label for="inName">称呼</label>
-              <input id="inName" name="name" type="text" maxlength="20" placeholder="怎么称呼你" autocomplete="name">
-              <span class="field__err">先告诉我们怎么称呼你</span>
-            </div>
-            <div class="field" id="f-dir">
-              <label for="inDir">意向方向</label>
-              <div class="sel">
-                <select id="inDir" name="direction">
-                  <option value="算法研究">算法研究</option>
-                  <option value="数据工程">数据工程</option>
-                  <option value="全栈开发">全栈开发</option>
-                  <option value="可视化前端">可视化前端</option>
-                  <option value="都可以聊聊">都可以聊聊</option>
-                </select>
-              </div>
-              <span class="field__err">选一个方向</span>
-            </div>
-          </div>
-          <div class="field" id="f-work">
-            <label for="inWork">你做过什么</label>
-            <input id="inWork" name="work" type="text" maxlength="60" placeholder="一个项目、一段经历，或一个作品链接">
-            <span class="field__err">用一句话说说你做过的东西（至少 3 个字）</span>
-          </div>
-          <div class="field" id="f-contact">
-            <label for="inContact">联系方式</label>
-            <input id="inContact" name="contact" type="text" maxlength="60" placeholder="邮箱 / 微信 / 手机号，任选其一" autocomplete="email">
-            <span class="field__err">留一个能联系到你的方式（邮箱、手机号或微信号）</span>
-          </div>
-          <button class="btn btn--primary form-submit" type="submit">提交意向 <span aria-hidden="true">→</span></button>
-          <p class="form-note">演示表单：所有内容只在当前页面内校验并生成回执编号，不会上传或发送到任何服务器。</p>
-        </form>
-        <div class="form-result" id="formResult" role="status" aria-live="polite"></div>
-      </section>
-    </div>
-
-    <ol class="steps rv" style="--d:.26s" aria-label="加入流程">
-      <li><span>01</span><b>投递</b><small>填表，或把作品集发到页脚邮箱</small></li>
-      <li><span>02</span><b>48 小时内回复</b><small>不管合不合适，都会回你</small></li>
-      <li><span>03</span><b>一次聊聊</b><small>聊你做过的东西，不做题</small></li>
-      <li><span>04</span><b>试做一个小任务</b><small>真实场景小切口，给报酬</small></li>
-    </ol>
-    <div class="join-end"></div>
   </div>
 </section>
 
@@ -2273,7 +2025,7 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
       <div class="phil-head">
         <span class="phil-no">04 · 成员 // THE TEAM</span>
         <h3>中心成员</h3>
-        <p>按职级从上到下分层：中心主任 → 中心副主任 → 特聘导师 → M-quant 项目组；项目组成员同级，排名不分先后。</p>
+        <p>按职级从上到下分层：中心主任 → 中心副主任 → 特聘导师 → M-quant 初代目；成员同级，排名不分先后。</p>
       </div>
       <div class="team-tiers">
         <div class="team-tier team-tier--1">
@@ -2326,7 +2078,7 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
         </div>
 
         <div class="team-tier team-tier--4">
-          <div class="tt__head"><span class="tt__lvl">L4</span><b>M-quant 项目组</b><small>PROJECT TEAM</small><i class="tt__rule" aria-hidden="true"></i><span class="tt__note">成员同级 · 排名不分先后</span></div>
+          <div class="tt__head"><span class="tt__lvl">L4</span><b>M-quant 初代目</b><span class="tt__why"><button class="tt__q" id="ttWhyBtn" type="button" aria-label="为什么叫初代目？" aria-expanded="false" aria-controls="ttWhyTip">?</button><span class="tt__tip" id="ttWhyTip" role="tooltip" aria-hidden="true">这是毛宗航强烈要改的</span></span><small>PROJECT TEAM</small><i class="tt__rule" aria-hidden="true"></i><span class="tt__note">成员同级 · 排名不分先后</span></div>
           <div class="team-members">
             <article class="tm tm--magenta tm--grp">
               <div class="tm__tags"><span class="tm__role">项目组长</span><span class="tm__grade" role="img" aria-label="职级 L4，项目组级"><i class="on"></i><i></i><i></i><i></i></span></div>
@@ -2336,7 +2088,7 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
             <article class="tm tm--teal tm--grp">
               <div class="tm__tags"><span class="tm__role">项目成员</span><span class="tm__grade" role="img" aria-label="职级 L4，项目组级"><i class="on"></i><i></i><i></i><i></i></span></div>
               <b>陈旭阳</b>
-              <small>数学建模 · 模型推导</small>
+              <small>数学建模 · 模型推导<span class="tm__x">+ 视频制作</span></small>
             </article>
             <article class="tm tm--teal tm--grp">
               <div class="tm__tags"><span class="tm__role">项目成员</span><span class="tm__grade" role="img" aria-label="职级 L4，项目组级"><i class="on"></i><i></i><i></i><i></i></span></div>
@@ -2346,7 +2098,7 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
             <article class="tm tm--teal tm--grp">
               <div class="tm__tags"><span class="tm__role">项目成员</span><span class="tm__grade" role="img" aria-label="职级 L4，项目组级"><i class="on"></i><i></i><i></i><i></i></span></div>
               <b>徐泽亮</b>
-              <small>数据分析 · 统计分析</small>
+              <small>数据分析 · 统计分析<span class="tm__x">+ 网页制作</span></small>
             </article>
             <article class="tm tm--teal tm--grp">
               <div class="tm__tags"><span class="tm__role">项目成员</span><span class="tm__grade" role="img" aria-label="职级 L4，项目组级"><i class="on"></i><i></i><i></i><i></i></span></div>
@@ -2356,7 +2108,6 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
           </div>
         </div>
       </div>
-      <p class="team-more">学生助教与实践营成员持续招募中 —— <a href="#/join">了解加入方式 →</a></p>
     </section>
     <div class="track-end"></div>
   </div>
@@ -2392,7 +2143,6 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
     <a href="#/philosophy">理念</a>
     <a href="#/tracks">我们的产出</a>
     <a href="#/platform">技术底座</a>
-    <a href="#/join">加入我们</a>
   </nav>
   <small>概念宣传页 · 视觉设定借用「夜之城」式赛博朋克世界观，与任何既有作品无关<br>地址：夜之城第七区·旧变压站地下二层（虚构） · 合作邮箱：<a href="mailto:Yuanwen_ATM@Hotmail.com">Yuanwen_ATM@Hotmail.com</a>（袁文） · 案例数据为演示数据</small>
 </footer>
@@ -2413,10 +2163,6 @@ html.rcpt-open, html.rcpt-open body{overflow:hidden}
   <a href="#/platform" data-route="platform">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 4 8 4-8 4-8-4Z"/><path d="m4 12 8 4 8-4"/><path d="m4 16 8 4 8-4"/></svg>
     <span>底座</span>
-  </a>
-  <a href="#/join" data-route="join">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4"/></svg>
-    <span>加入</span>
   </a>
 </nav>
 
@@ -14723,11 +14469,8 @@ var TITLES={
   home:'AI大数据研究中心 · 夜之城底层的数据工坊',
   philosophy:'理念 · AI经济大数据研究中心',
   tracks:'我们的产出 · AI大数据研究中心',
-  'out-mquant':'m-quant · 我们的产出 · AI大数据研究中心',
-  'out-yingyu':'英语岛 · 我们的产出 · AI大数据研究中心',
-  'out-phone':'手机入袋小程序 · 我们的产出 · AI大数据研究中心',
-  platform:'技术底座 · AI大数据研究中心',
-  join:'加入我们 · AI大数据研究中心'
+  'out-econ':'知衡 · 我们的产出 · AI大数据研究中心',
+  platform:'技术底座 · AI大数据研究中心'
 };
 var controllers={
   home:{
@@ -14745,8 +14488,8 @@ var controllers={
     stop:function(){ if(stackStage) stackStage.stop(); },
     resize:function(){ if(stackStage) stackStage.resize(); }
   },
-  join:{ start:function(){}, stop:function(){}, resize:function(){} }
 };
+
 function route(){
   var h=(location.hash||'').replace(/^#\/?/,'').split('?')[0];
   return PAGES[h]?h:'home';
@@ -14959,6 +14702,28 @@ showPage(route(), true);
     if(!modal.hidden && (e.key === 'Escape' || e.key === 'Esc' || e.keyCode === 27)){ e.preventDefault(); e.stopPropagation(); close(); }
   }, true);
   window.addEventListener('hashchange', close);
+})();
+
+/* v39 · 成员区：「初代目」旁小问号 → 点击展开说明气泡 */
+(function(){
+  var btn = document.getElementById('ttWhyBtn'), tip = document.getElementById('ttWhyTip');
+  if(!btn || !tip) return;
+  function set(on){
+    tip.classList.toggle('is-on', on);
+    tip.setAttribute('aria-hidden', on ? 'false' : 'true');
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function(e){ e.stopPropagation(); set(!tip.classList.contains('is-on')); });
+  document.addEventListener('click', function(e){
+    if(tip.classList.contains('is-on') && !tip.contains(e.target) && e.target !== btn) set(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if((e.key === 'Escape' || e.key === 'Esc') && tip.classList.contains('is-on')){
+      set(false);
+      try{ btn.focus(); }catch(err){}
+    }
+  }, true);
+  window.addEventListener('hashchange', function(){ set(false); });
 })();
 </script>
 </body>
