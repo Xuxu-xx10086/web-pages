@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Pages · 网页作品合集</title>
+<style>
+  :root{
+    --bg:#07080c;
+    --text:#f4f5f7;
+    --muted:#9aa0aa;
+    --line:rgba(255,255,255,.10);
+    --card:rgba(255,255,255,.055);
+    --card-hover:rgba(255,255,255,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* 背景光晕 */
+  .glow{position:fixed;border-radius:50%;filter:blur(110px);opacity:.5;pointer-events:none;z-index:0}
+  .glow.a{width:560px;height:560px;background:#2b5cff;top:-200px;left:-140px}
+  .glow.b{width:520px;height:520px;background:#00c2a8;bottom:-220px;right:-160px;opacity:.35}
+  .glow.c{width:420px;height:420px;background:#8b5cf6;top:38%;left:52%;opacity:.25}
+
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:88px 24px 64px}
+
+  header.hero{margin-bottom:56px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.03);
+    margin-bottom:22px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 12px #34d399}
+  h1{
+    font-size:clamp(34px,5.4vw,58px);
+    font-weight:700;letter-spacing:-.025em;line-height:1.1;
+    background:linear-gradient(180deg,#ffffff 0%,#c7ccd6 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{margin-top:16px;max-width:600px;color:var(--muted);font-size:16px;line-height:1.7}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+
+  a.card{
+    display:flex;flex-direction:column;
+    padding:24px 24px 22px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    background:var(--card);
+    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+    text-decoration:none;color:inherit;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s,box-shadow .35s;
+    position:relative;overflow:hidden;
+  }
+  a.card::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;
+    background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),rgba(255,255,255,.10),transparent 45%);
+    opacity:0;transition:opacity .35s;pointer-events:none;
+  }
+  a.card:hover{transform:translateY(-4px);background:var(--card-hover);border-color:rgba(255,255,255,.22);box-shadow:0 18px 50px -18px rgba(0,0,0,.7)}
+  a.card:hover::after{opacity:1}
+
+  .tag{
+    align-self:flex-start;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    padding:4px 9px;border-radius:6px;border:1px solid var(--line);color:var(--muted);
+    margin-bottom:16px;
+  }
+  .card h2{font-size:20px;font-weight:650;letter-spacing:-.01em;margin-bottom:8px}
+  .card p{font-size:14px;line-height:1.65;color:var(--muted);flex:1}
+  .go{
+    margin-top:20px;display:inline-flex;align-items:center;gap:6px;
+    font-size:13px;color:#dbe3ff;font-weight:500;
+  }
+  .go svg{transition:transform .3s}
+  a.card:hover .go svg{transform:translateX(4px)}
+
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#6f7680;font-size:13px}
+  footer a{color:#9aa0aa;text-decoration:none}
+  footer a:hover{color:#fff}
+
+  @media (max-width:640px){
+    .wrap{padding:56px 18px 48px}
+    .grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+  <div class="glow a"></div>
+  <div class="glow b"></div>
+  <div class="glow c"></div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow"><span class="dot"></span>Static HTML Collection</div>
+      <h1>网页作品合集</h1>
+      <p class="sub">这里收录了 6 个独立的静态网页作品。每个页面都是自包含的，点击卡片即可在线预览，也方便后续统一上传到服务器。</p>
+    </header>
+
+    <main class="grid">
+      <a class="card" href="./mobile-bag/" target="_blank" rel="noopener">
+        <span class="tag">小程序 · 宣传页</span>
+        <h2>手机入袋</h2>
+        <p>高校课堂微信小程序宣传页 —— AI 预填，班委核对后提交，让课堂回归专注。</p>
+        <span class="go">打开页面
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a class="card" href="./mquant-apple/" target="_blank" rel="noopener">
+        <span class="tag">Apple 风格 · 产品站</span>
+        <h2>M-quant · 把噪声变成信号</h2>
+        <p>量化因子策略平台的 Apple 风格改版页面，强调克制的排版、层次与动效。</p>
+        <span class="go">打开页面
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a class="card" href="./ai-bigdata-center/" target="_blank" rel="noopener">
+        <span class="tag">赛博朋克 · 场景站</span>
+        <h2>AI 大数据研究中心</h2>
+        <p>夜之城底层的数据工坊，沉浸式场景化介绍 AI 大数据研究中心。</p>
+        <span class="go">打开页面
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a class="card" href="./night-city-water/" target="_blank" rel="noopener">
+        <span class="tag">赛博朋克 · 世界观</span>
+        <h2>水脉七科</h2>
+        <p>夜之城下城区第七管网管护科 —— 一套完整的世界观与视觉设定展示页。</p>
+        <span class="go">打开页面
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a class="card" href="./mquant-journey/" target="_blank" rel="noopener">
+        <span class="tag">长页叙事 · 产品之旅</span>
+        <h2>M-quant · 从噪声到信号</h2>
+        <p>以旅程式叙事展开的产品介绍长页，配图与动效丰富。</p>
+        <span class="go">打开页面
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a class="card" href="./mquant-showcase/" target="_blank" rel="noopener">
+        <span class="tag">交互展示 · 平台介绍</span>
+        <h2>M-quant · 量化因子策略平台</h2>
+        <p>完整的交互式产品展示页，包含核心功能、回测证据与流程演示。</p>
+        <span class="go">打开页面
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+    </main>
+
+    <footer>
+      <span>© 2026 web-pages · 静态网页作品合集</span>
+      <a href="https://github.com/Xuxu-xx10086/web-pages" target="_blank" rel="noopener">GitHub 仓库</a>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('a.card').forEach(function(card){
+      card.addEventListener('pointermove', function(e){
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--x', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--y', (e.clientY - r.top) + 'px');
+      });
+    });
+  </script>
+</body>
+</html>
